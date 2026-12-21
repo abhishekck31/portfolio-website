@@ -4,65 +4,71 @@
 
 @layer base {
     :root {
-      --background: 0 0% 100%;
-      --foreground: 210 11.1% 3.53%;
+      --background: 60 27% 98%;
+      --foreground: 0 0% 10%;
 
-      --card: 0 0% 100%;
-      --card-foreground: 210 11.1% 3.53%;
+      --card: 60 27% 98%;
+      --card-foreground: 0 0% 10%;
 
-      --popover: 0 0% 100%;
-      --popover-foreground: 210 11.1% 3.53%;
+      --popover: 60 27% 98%;
+      --popover-foreground: 0 0% 10%;
 
-      --primary: 0 0% 9%;
-      --primary-foreground: 0 0% 98%;
+      --primary: 0 0% 10%;
+      --primary-foreground: 60 27% 98%;
 
-      --secondary: 0 0% 96.1%;
-      --secondary-foreground: 0 0% 9%;
+      --secondary: 60 10% 93%;
+      --secondary-foreground: 0 0% 10%;
 
-      --muted: 0 0% 96.1%;
-      --muted-foreground: 0 0% 45.1%;
+      --muted: 60 10% 93%;
+      --muted-foreground: 60 4% 32%;
 
-      --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+      --accent: 60 10% 93%;
+      --accent-foreground: 0 0% 10%;
 
       --destructive: 0 84.2% 60.2%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 0 0% 89.8%;
-      --input: 0 0% 89.8%;
-      --ring: 0 0% 3.9%;
+      --border: 60 12% 89%;
+      --input: 60 12% 89%;
+      --ring: 21 53% 35%;
+
+      --brand: 21 53% 35%;
+      --grid-line: 60 10% 89%;
 
       --radius: 0.5rem;
     }
 
     .dark {
-      --background: 210 11.1% 3.53%;
-      --foreground: 0 0% 98%;
+      --background: 60 6% 7%;
+      --foreground: 60 10% 92%;
 
-      --card: 210 11.1% 3.53%;
-      --card-foreground: 0 0% 98%;
+      --card: 60 6% 7%;
+      --card-foreground: 60 10% 92%;
 
-      --popover: 210 11.1% 3.53%;
-      --popover-foreground: 0 0% 98%;
+      --popover: 60 6% 7%;
+      --popover-foreground: 60 10% 92%;
 
-      --primary: 0 0% 98%;
-      --primary-foreground: 0 0% 9%;
+      --primary: 60 10% 92%;
+      --primary-foreground: 60 6% 7%;
 
-      --secondary: 0 0% 14.9%;
-      --secondary-foreground: 0 0% 98%;
+      --secondary: 60 4% 14%;
+      --secondary-foreground: 60 10% 92%;
 
-      --muted: 0 0% 14.9%;
-      --muted-foreground: 0 0% 63.9%;
+      --muted: 60 4% 14%;
+      --muted-foreground: 60 5% 66%;
 
-      --accent: 0 0% 14.9%;
-      --accent-foreground: 0 0% 98%;
+      --accent: 60 4% 14%;
+      --accent-foreground: 60 10% 92%;
 
       --destructive: 0 62.8% 30.6%;
       --destructive-foreground: 0 0% 98%;
 
-      --border: 0 0% 14.9%;
-      --input: 0 0% 14.9%;
-      --ring: 0 0% 83.1%;
+      --border: 60 4% 17%;
+      --input: 60 4% 17%;
+      --ring: 22 58% 64%;
+
+      --brand: 22 58% 64%;
+      --grid-line: 60 4% 13%;
     }
   }
 
@@ -141,4 +147,202 @@ code[data-line-numbers-max-digits="2"] > [data-line]::before {
  
 code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
+}
+
+/* ---------- Plain text redesign: fixed grid and motion ---------- */
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  background: hsl(var(--brand));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.ul {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ul:hover,
+.ul:focus-visible {
+  background-size: 100% 1px;
+}
+
+.in {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.lift {
+  display: block;
+  animation: lift 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.words {
+  display: inline-block;
+  height: 1.7em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.words > span {
+  display: block;
+  animation: cycle 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+.words > span > span {
+  display: block;
+  height: 1.7em;
+}
+
+.dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #2e7d4f;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #2e7d4f;
+  opacity: 0.5;
+  animation: ping-soft 2.2s ease-out infinite;
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -14px;
+  border-radius: 8px;
+  background: hsl(var(--brand) / 0.07);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: -1;
+}
+.row:hover::before,
+.row:focus-visible::before {
+  transform: scaleX(1);
+}
+.arw {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.row:hover .arw,
+.row:focus-visible .arw,
+details[open] > summary .arw {
+  transform: translateX(6px);
+}
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.btn-pill {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-pill:hover,
+.btn-pill:focus-visible {
+  background: hsl(var(--brand));
+  border-color: hsl(var(--brand));
+  color: hsl(var(--background));
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: hsl(var(--border));
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  .rv {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+  .rv .rule {
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+  .scroll-bar {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ping-soft {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes cycle {
+  0%, 28% { transform: translateY(0); }
+  33%, 61% { transform: translateY(-1.7em); }
+  66%, 94% { transform: translateY(-3.4em); }
+  100% { transform: translateY(-5.1em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
